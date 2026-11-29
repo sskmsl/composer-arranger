@@ -141,6 +141,13 @@ describe("Logic Pro Production Package", () => {
     }
   })
 
+  it("AIの音源提案(Edge Function)は、所有音源のKORG M1を、ライブラリ・製品の一覧とプロンプトに持つ", () => {
+    const source = readFileSync(resolve(__dirname, "../../supabase/functions/composer-arranger-ai/index.ts"), "utf8")
+    expect(source, "KORGがライブラリの一覧に無い").toContain('"Arturia", "KORG"]')
+    expect(source, "M1が製品の一覧に無い").toMatch(/"Pigments Play",\s+"M1",/)
+    expect(source, "プロンプトに無い").toMatch(/- KORG: M1（/)
+  })
+
   it("未生成Roleを空トラックとしてMIDIへ混入せず、Guide上は可視化する", () => {
     const result = buildLogicProductionPackage(project(), "controlled-escalation")
     const decoration = result.tracks.find((track) => track.id === "decoration")
