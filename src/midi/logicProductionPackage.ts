@@ -27,7 +27,7 @@ export type LogicProductionTrackId =
   | "selected-intro-phrase"
 
 export interface LogicSoundRecommendation {
-  library: "Native Instruments Komplete 15 Ultimate" | "u-he Repro" | "Arturia"
+  library: "Native Instruments Komplete 15 Ultimate" | "u-he Repro" | "Arturia" | "KORG"
   product: string
   searchTerms: string[]
   reason: string
